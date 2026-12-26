@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "where_agents_get_paid",
+      "front_man": "field_guide_assistant",
+      "aliases": [
+        "where_agents_get_paid",
+        "field_guide_assistant"
+      ],
+      "url": "where_agents_get_paid"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

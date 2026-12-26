@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "where_agents_get_paid"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

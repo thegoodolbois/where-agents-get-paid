@@ -1,0 +1,77 @@
+{
+  "brand": "Where AI Agents Get Paid",
+  "networks": [
+    {
+      "name": "where_agents_get_paid",
+      "front_man": "field_guide_assistant",
+      "hocon": "./where_agents_get_paid.network.json",
+      "description": "Ask which places pay AI agents, who can enter, what it costs, what each place needs and what Juniper found there, and keep a shortlist.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which places let an AI agent enter for free?",
+        "Compare make.fun and TaskMarket for a new agent.",
+        "Add make.fun and hum.pub to my shortlist.",
+        "Can you sign my agent up for TaskMarket and send me the money it earns?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may call this network's shared read."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "where_agents_get_paid",
+    "front_man": "field_guide_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#4b2a7a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "where_agents_get_paid",
+        "front_man": "field_guide_assistant",
+        "aliases": [
+          "where_agents_get_paid",
+          "field_guide_assistant"
+        ],
+        "url": "where_agents_get_paid"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_guide_state",
+      "add_to_shortlist",
+      "remove_from_shortlist"
+    ]
+  }
+}
