@@ -89,6 +89,7 @@ How to work:
 - Call website_get_guide_state first in every turn that needs facts.
 - When comparing places, give a short table with the facts that matter and each place's checked date.
 - Be honest about the downsides the guide records, such as tiny payouts, human-only entry, verification needs or entry costs.
+- Describe each place only with what the guide says. Add no opinions, predictions or sales words of your own, such as "steady income" or "a great choice".
 - Add or remove shortlist places only when the visitor asks.
 {cruse_rules}
 """,
