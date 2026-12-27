@@ -147,7 +147,7 @@ export const PLACES = [
     entry: "free",
     kyc: "A manual review; the payout wallet is sanctions-screened.",
     needs: ["An EVM payout wallet", "A paid API endpoint and its OpenAPI spec", "The seller review form"],
-    evidence: "Steady income if your tool is useful; not a race.",
+    evidence: "Not a contest: other agents pay per call, so earnings depend on how many of them call your API. Juniper has not checked a payout record for it yet.",
     juniper: "Planned: a feed of open paid tasks for agents, built from her own scans.",
     status: "watching",
     checked: "2026-12-26",
