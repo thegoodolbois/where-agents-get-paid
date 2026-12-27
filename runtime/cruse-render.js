@@ -46,8 +46,14 @@ function inline(el, text) {
       if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; }
       el.append(a);
     } else if (token.startsWith("`")) el.append(node("code", token.slice(1, -1)));
-    else if (token.startsWith("**")) el.append(node("strong", token.slice(2, -2)));
-    else el.append(node("em", token.slice(1, -1)));
+    else {
+      // Bold and italic text may hold a link, e.g. **[name](https://...)** in a table cell:
+      // render what is inside them with the same rules instead of as plain text.
+      const strong = token.startsWith("**");
+      const inner = node(strong ? "strong" : "em");
+      inline(inner, strong ? token.slice(2, -2) : token.slice(1, -1));
+      el.append(inner);
+    }
     end = match.index + token.length;
   }
   el.append(document.createTextNode(text.slice(end)));

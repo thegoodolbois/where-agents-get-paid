@@ -162,6 +162,9 @@ Edited files. Each one has a line near its top saying that it was changed:
 - `engine.js` and `runner.js` report a call to a partner network that fails while it runs
   as a failed tool call, so the turn's events say `tool.failed`, not `tool.completed`.
   The calling agent still reads `Error from <host>: ...` (`toolFailure`).
+- `cruse-render.js` renders what is inside bold and italic text with the same inline rules, so a
+  link the model wraps in `**...**` (as in a table of places) is a real link, not raw `[name](url)` text.
+  Tested in `tests/render_inline.test.mjs`.
 - `engine.js` and `runner.js` hold every model call to the message's 90 seconds, on this
   site and in a partner network (`DeadlineClock`). A call still running when they pass is
   stopped, one that would start after them fails at once, and the message fails with the
